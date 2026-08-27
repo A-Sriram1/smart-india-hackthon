@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d9cc #ffffff;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #000000;
+}
+
+.panel {
+  @apply bg-ops-panel border border-ops-border rounded-sm;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+header, nav, footer {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Remove default blue focus outlines from browser controls */
+input:focus, select:focus, textarea:focus, button:focus {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Make inputs/selects background translucent light and text visible */
+input, select, textarea {
+  background-color: rgba(255, 255, 255, 0.45) !important;
+  color: #000000 !important;
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+select option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.status-green { @apply text-ops-green; }
+.status-amber { @apply text-ops-amber; }
+.status-red { @apply text-ops-red; }
+
+.glow-green { box-shadow: 0 0 12px rgba(21, 128, 61, 0.15); }
+.glow-amber { box-shadow: 0 0 12px rgba(180, 83, 9, 0.15); }
+.glow-red { box-shadow: 0 0 12px rgba(220, 38, 38, 0.2); }
+
+.health-bar {
+  background: linear-gradient(90deg, #dc2626 0%, #b45309 45%, #15803d 100%);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.chart-tooltip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  color: #000000 !important;
+  backdrop-filter: blur(8px);
+}
